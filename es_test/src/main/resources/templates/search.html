@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ko" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>책 검색</title>
+</head>
+<body>
+    <form th:action="@{/search}" method="get">
+        <label for="keyword">검색:</label>
+        <input type="text" id="keyword" name="keyword" th:value="${keyword}">
+        <button type="submit">검색</button>
+    </form>
+
+    <table>
+        <header>
+            <th>id</th>
+            <th>제목</th>
+            <th>가격</th>
+        </header>
+        <tbody>
+            <tr th:each="result : ${searchResults}">
+                <td th:text="${result.id}">1</td>
+                <td th:text="${result.title}">자바입문</td>
+                <td th:text="${result.price}">가격</td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>
