@@ -52,7 +52,7 @@ public class PythonRead {
   // Helper method to build the command array
   private String[] buildCommand(String scriptPath, String... args) {
       String[] command = new String[args.length + 2];
-      command[0] = "C:\\Users\\user\\Documents\\workspace-spring-tools-for-eclipse-5.0.1.RELEASE\\es_test\\scripts\\book_env\\Scripts\\python.exe";
+      command[0] = "C:\\Users\\user\\git\\repository\\es_test\\scripts\\book_env\\Scripts\\python.exe";
       command[1] = scriptPath;
       System.arraycopy(args, 0, command, 2, args.length);
       return command;
