@@ -39,7 +39,10 @@ if searchTxt.strip() != '':
     }
 
 # 검색 쿼리 실행
-response = es.search(index="library", body=query, size=500)
+response = es.search(index="library", body=query, size=500)'=
+
+# 파이썬 리스트 내포
+# https://devpouch.tistory.com/76
 results = [
     {
         "id": int(hit['_id']),
@@ -51,4 +54,7 @@ results = [
 
 # JSON 배열 형태로 출력
 # print(results)
+
+# 파이썬 객체(리스트, 딕셔너리)를 json형식의 문자열로 변환하여 출력함
+# https://pythonaiclarifydoubts.com/python-json-dump/
 print(json.dumps(results, ensure_ascii=False, indent=2))
